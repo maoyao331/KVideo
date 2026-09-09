@@ -134,7 +134,7 @@ export function useFullscreenControls({
     const getAndroidPiPBridge = useCallback((): AndroidPiPBridge | null => {
         if (typeof window === 'undefined') return null;
 
-        const bridge = (window as Window & { KVideoAndroid?: AndroidPiPBridge }).KVideoAndroid;
+        const bridge = (window as Window & { oneTVAndroid?: AndroidPiPBridge }).oneTVAndroid;
         if (!bridge) return null;
 
         return bridge;

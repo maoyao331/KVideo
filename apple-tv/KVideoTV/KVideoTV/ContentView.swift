@@ -1,12 +1,12 @@
 import SwiftUI
 import WebKit
 
-/// Change this to your deployed KVideo instance URL
-let kvideoURL = "https://kvideo.example.com"
+/// Change this to your deployed oneTV instance URL
+let onetvURL = "https://kvideo.example.com"
 
 struct ContentView: View {
     var body: some View {
-        WebView(url: URL(string: kvideoURL)!)
+        WebView(url: URL(string: onetvURL)!)
             .ignoresSafeArea()
     }
 }

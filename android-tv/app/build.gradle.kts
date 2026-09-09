@@ -3,7 +3,7 @@ plugins {
     id("org.jetbrains.kotlin.android") version "1.9.22"
 }
 
-val defaultKVideoUrl = providers
+val defaultOneTVUrl = providers
     .gradleProperty("kvideoUrl")
     .orElse("")
     .get()
@@ -21,7 +21,7 @@ android {
         versionCode = 1
         versionName = "1.0.0"
 
-        buildConfigField("String", "DEFAULT_KVIDEO_URL", "\"$defaultKVideoUrl\"")
+        buildConfigField("String", "DEFAULT_ONETV_URL", "\"$defaultOneTVUrl\"")
     }
 
     buildTypes {

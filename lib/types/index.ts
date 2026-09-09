@@ -1,5 +1,5 @@
 /**
- * Core type definitions for KVideo platform
+ * Core type definitions for oneTV platform
  */
 
 // API Source Configuration

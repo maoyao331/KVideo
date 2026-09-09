@@ -36,7 +36,7 @@ class MainActivity : ComponentActivity() {
     companion object {
         private const val PREFS_NAME = "kvideo_tv_settings"
         private const val PREF_SERVER_URL = "server_url"
-        private const val TAG = "KVideoMainActivity"
+        private const val TAG = "oneTVMainActivity"
     }
 
     private lateinit var webView: WebView
@@ -139,7 +139,7 @@ class MainActivity : ComponentActivity() {
                     exitCustomFullscreen()
                 }
             }
-            addJavascriptInterface(AndroidPlayerBridge(), "KVideoAndroid")
+            addJavascriptInterface(AndroidPlayerBridge(), "oneTVAndroid")
         }
 
         val configuredUrl = getConfiguredUrl()
@@ -275,7 +275,7 @@ class MainActivity : ComponentActivity() {
             return savedUrl
         }
 
-        val defaultUrl = normalizeUrl(BuildConfig.DEFAULT_KVIDEO_URL)
+        val defaultUrl = normalizeUrl(BuildConfig.DEFAULT_ONETV_URL)
         return if (isValidUrl(defaultUrl)) defaultUrl else ""
     }
 

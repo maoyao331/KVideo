@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct KVideoTVApp: App {
+struct OneTVApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()

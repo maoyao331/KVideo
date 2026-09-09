@@ -40,6 +40,10 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'img9.doubanio.com',
       },
+      {
+        protocol: 'https',
+        hostname: '**.webp.li',
+      },
       // Video source images - allow all subdomains with wildcards
       {
         protocol: 'http',

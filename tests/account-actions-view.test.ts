@@ -16,12 +16,18 @@ test('navbar keeps logout available below the desktop breakpoint', () => {
   assert.doesNotMatch(source, /\{session && \(\s*<div className="hidden sm:flex/);
 });
 
-test('premium settings includes the shared account management section', () => {
-  const source = readFileSync(
+test('premium settings keeps account management and hides version update settings', () => {
+  const premiumSource = readFileSync(
     join(projectRoot, 'app/premium/settings/page.tsx'),
     'utf8',
   );
+  const regularSource = readFileSync(
+    join(projectRoot, 'app/settings/page.tsx'),
+    'utf8',
+  );
 
-  assert.match(source, /import \{ AccountSettings \} from '@\/components\/settings\/AccountSettings';/);
-  assert.match(source, /<AppVersionSettings \/>[\s\S]*?<AccountSettings \/>/);
+  assert.match(premiumSource, /import \{ AccountSettings \} from '@\/components\/settings\/AccountSettings';/);
+  assert.match(premiumSource, /<AccountSettings \/>/);
+  assert.doesNotMatch(premiumSource, /AppVersionSettings/);
+  assert.doesNotMatch(regularSource, /AppVersionSettings/);
 });

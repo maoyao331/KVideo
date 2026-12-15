@@ -111,7 +111,7 @@ export function Navbar({ onReset, isPremiumMode = false }: NavbarProps) {
                                 title="打赏作者"
                                 data-focusable
                             >
-                                <Icons.Heart size={20} className="text-red-500" />
+                                <Icons.Coffee size={20} className="text-amber-600" />
                             </Link>
                             <Link
                                 href={favoritesHref}

@@ -5,7 +5,6 @@ import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { PremiumSourceSettings } from '@/components/settings/PremiumSourceSettings';
 import { DisplaySettings } from '@/components/settings/DisplaySettings';
 import { PlayerSettings } from '@/components/settings/PlayerSettings';
-import { AppVersionSettings } from '@/components/settings/AppVersionSettings';
 import { AccountSettings } from '@/components/settings/AccountSettings';
 import { AdminGate } from '@/components/AdminGate';
 import { usePremiumSettingsPage } from './hooks/usePremiumSettingsPage';
@@ -30,12 +29,14 @@ export default function PremiumSettingsPage() {
         fullscreenType,
         proxyMode,
         seekStepSeconds,
+        episodeLayout,
         rememberScrollPosition,
         handleRealtimeLatencyChange,
         handleSearchDisplayModeChange,
         handleFullscreenTypeChange,
         handleProxyModeChange,
         handleSeekStepSecondsChange,
+        handleEpisodeLayoutChange,
         handleRememberScrollPositionChange,
         locale,
         handleLocaleChange,
@@ -77,8 +78,6 @@ export default function PremiumSettingsPage() {
                     </div>
                 </div>
 
-                <AppVersionSettings />
-
                 {/* Account management and logout must remain available in premium mode. */}
                 <AccountSettings />
 
@@ -90,6 +89,8 @@ export default function PremiumSettingsPage() {
                     onProxyModeChange={handleProxyModeChange}
                     seekStepSeconds={seekStepSeconds}
                     onSeekStepSecondsChange={handleSeekStepSecondsChange}
+                    episodeLayout={episodeLayout}
+                    onEpisodeLayoutChange={handleEpisodeLayoutChange}
                     danmakuApiUrl={danmakuApiUrl}
                     onDanmakuApiUrlChange={handleDanmakuApiUrlChange}
                     danmakuOpacity={danmakuOpacity}

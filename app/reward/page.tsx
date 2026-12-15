@@ -46,7 +46,7 @@ export default function RewardPage() {
 
                 <div className="text-center mb-10 sm:mb-12">
                     <div className="flex justify-center mb-4">
-                        <Icons.Heart size={48} className="text-red-500" />
+                        <Icons.Coffee size={48} className="text-amber-600" />
                     </div>
                     <h1 className="text-3xl sm:text-4xl font-bold text-[var(--text-color)] mb-2">打赏作者</h1>
                     <p className="text-base sm:text-lg text-[var(--text-color-secondary)]">

@@ -4,6 +4,7 @@ import {
     getDefaultPremiumSources,
     type SearchDisplayMode,
     type ProxyMode,
+    type EpisodeLayout,
     type LocaleOption,
     DEFAULT_SEEK_STEP_SECONDS,
     normalizeSeekStepSeconds,
@@ -25,6 +26,7 @@ export function usePremiumSettingsPage() {
     const [seekStepSeconds, setSeekStepSeconds] = useState(DEFAULT_SEEK_STEP_SECONDS);
     const [rememberScrollPosition, setRememberScrollPosition] = useState(true);
     const [locale, setLocale] = useState<LocaleOption>('zh-CN');
+    const [episodeLayout, setEpisodeLayout] = useState<EpisodeLayout>('grid');
 
     // Danmaku settings
     const [danmakuApiUrl, setDanmakuApiUrl] = useState('');
@@ -43,6 +45,7 @@ export function usePremiumSettingsPage() {
             setPremiumSources(settings.premiumSources || []);
             setLocale(settings.locale);
             setBlockedCategories(settings.blockedCategories || []);
+            setEpisodeLayout(settings.episodeLayout);
 
             setRealtimeLatency(modeSettings.realtimeLatency);
             setSearchDisplayMode(modeSettings.searchDisplayMode);
@@ -137,6 +140,12 @@ export function usePremiumSettingsPage() {
         savePremiumModeSetting({ rememberScrollPosition: enabled });
     };
 
+    const handleEpisodeLayoutChange = (layout: EpisodeLayout) => {
+        setEpisodeLayout(layout);
+        const currentSettings = settingsStore.getSettings();
+        settingsStore.saveSettings({ ...currentSettings, episodeLayout: layout });
+    };
+
     const handleLocaleChange = (newLocale: LocaleOption) => {
         setLocale(newLocale);
         // Locale is a global setting, save to main store
@@ -192,12 +201,14 @@ export function usePremiumSettingsPage() {
         proxyMode,
         seekStepSeconds,
         rememberScrollPosition,
+        episodeLayout,
         handleRealtimeLatencyChange,
         handleSearchDisplayModeChange,
         handleFullscreenTypeChange,
         handleProxyModeChange,
         handleSeekStepSecondsChange,
         handleRememberScrollPositionChange,
+        handleEpisodeLayoutChange,
         locale,
         handleLocaleChange,
         // Danmaku settings

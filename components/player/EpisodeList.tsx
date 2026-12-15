@@ -9,6 +9,7 @@ import { LatencyBadge } from '@/components/ui/LatencyBadge';
 import { Button } from '@/components/ui/Button';
 import { useKeyboardNavigation } from '@/lib/hooks/useKeyboardNavigation';
 import { settingsStore } from '@/lib/store/settings-store';
+import type { EpisodeLayout } from '@/lib/store/settings-store';
 import type { VideoResolutionInfo } from './hooks/useVideoResolution';
 import type { ResolutionInfo } from '@/lib/hooks/useResolutionProbe';
 import { getCachedResolution } from '@/lib/player/resolution-cache';
@@ -71,10 +72,24 @@ export function EpisodeList({
   const [sourceExpanded, setSourceExpanded] = useState(false);
   const [showAllSources, setShowAllSources] = useState(false);
   // list = classic vertical list; grid = multi-column with section pages
-  const [episodeLayout, setEpisodeLayout] = useState<'list' | 'grid'>('grid');
+  const [episodeLayout, setEpisodeLayout] = useState<EpisodeLayout>(() => settingsStore.getSettings().episodeLayout);
   const [episodePage, setEpisodePage] = useState(0);
 
   const EPISODES_PER_PAGE = 50;
+
+  useEffect(() => {
+    const syncEpisodeLayout = () => setEpisodeLayout(settingsStore.getSettings().episodeLayout);
+    syncEpisodeLayout();
+    return settingsStore.subscribe(syncEpisodeLayout);
+  }, []);
+
+  const handleEpisodeLayoutChange = useCallback((layout: EpisodeLayout) => {
+    setEpisodeLayout(layout);
+    const currentSettings = settingsStore.getSettings();
+    if (currentSettings.episodeLayout !== layout) {
+      settingsStore.saveSettings({ ...currentSettings, episodeLayout: layout });
+    }
+  }, []);
 
   // Source latency state
   const [latencies, setLatencies] = useState<Record<string, number>>({});
@@ -608,7 +623,7 @@ export function EpisodeList({
           {/* Layout toggle */}
           {showReverseToggle && !episodeSectionCollapsed && (
             <button
-              onClick={() => setEpisodeLayout((current) => (current === 'grid' ? 'list' : 'grid'))}
+              onClick={() => handleEpisodeLayoutChange(episodeLayout === 'grid' ? 'list' : 'grid')}
               className={`
                 p-1.5 rounded-[var(--radius-2xl)] transition-all duration-200 cursor-pointer
                 ${episodeLayout === 'grid'

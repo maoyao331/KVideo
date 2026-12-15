@@ -61,6 +61,8 @@ export default function SettingsPage() {
     videoTogetherEnabled,
     handleRememberScrollPositionChange,
     handleVideoTogetherEnabledChange,
+    episodeLayout,
+    handleEpisodeLayoutChange,
     locale,
     handleLocaleChange,
     danmakuApiUrl,
@@ -95,6 +97,8 @@ export default function SettingsPage() {
             onProxyModeChange={handleProxyModeChange}
             seekStepSeconds={seekStepSeconds}
             onSeekStepSecondsChange={handleSeekStepSecondsChange}
+            episodeLayout={episodeLayout}
+            onEpisodeLayoutChange={handleEpisodeLayoutChange}
             videoTogetherEnabled={videoTogetherEnabled}
             onVideoTogetherEnabledChange={handleVideoTogetherEnabledChange}
             danmakuApiUrl={danmakuApiUrl}

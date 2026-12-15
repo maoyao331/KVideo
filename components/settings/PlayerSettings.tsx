@@ -8,8 +8,10 @@
 import { Icons } from '@/components/ui/Icon';
 import { useRuntimeFeatures } from '@/components/RuntimeFeaturesProvider';
 import { Switch } from '@/components/ui/Switch';
+import { EpisodeLayoutSetting } from '@/components/settings/EpisodeLayoutSetting';
 import {
     type ProxyMode,
+    type EpisodeLayout,
     DEFAULT_SEEK_STEP_SECONDS,
     MIN_SEEK_STEP_SECONDS,
     MAX_SEEK_STEP_SECONDS,
@@ -32,6 +34,8 @@ interface PlayerSettingsProps {
     onDanmakuFontSizeChange: (value: number) => void;
     danmakuDisplayArea: number;
     onDanmakuDisplayAreaChange: (value: number) => void;
+    episodeLayout: EpisodeLayout;
+    onEpisodeLayoutChange: (layout: EpisodeLayout) => void;
     showDanmakuApi?: boolean;
 }
 
@@ -61,6 +65,8 @@ export function PlayerSettings({
     onDanmakuFontSizeChange,
     danmakuDisplayArea,
     onDanmakuDisplayAreaChange,
+    episodeLayout,
+    onEpisodeLayoutChange,
     showDanmakuApi = true,
 }: PlayerSettingsProps) {
     const { mediaProxyEnabled, restrictionSummary } = useRuntimeFeatures();
@@ -103,6 +109,10 @@ export function PlayerSettings({
                         </button>
                     </div>
                 </div>
+
+                <div className="border-t border-[var(--glass-border)]" />
+
+                <EpisodeLayoutSetting layout={episodeLayout} onChange={onEpisodeLayoutChange} />
 
                 <div className="border-t border-[var(--glass-border)]" />
 

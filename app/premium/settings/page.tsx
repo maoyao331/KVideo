@@ -30,12 +30,14 @@ export default function PremiumSettingsPage() {
         fullscreenType,
         proxyMode,
         seekStepSeconds,
+        episodeLayout,
         rememberScrollPosition,
         handleRealtimeLatencyChange,
         handleSearchDisplayModeChange,
         handleFullscreenTypeChange,
         handleProxyModeChange,
         handleSeekStepSecondsChange,
+        handleEpisodeLayoutChange,
         handleRememberScrollPositionChange,
         locale,
         handleLocaleChange,
@@ -90,6 +92,8 @@ export default function PremiumSettingsPage() {
                     onProxyModeChange={handleProxyModeChange}
                     seekStepSeconds={seekStepSeconds}
                     onSeekStepSecondsChange={handleSeekStepSecondsChange}
+                    episodeLayout={episodeLayout}
+                    onEpisodeLayoutChange={handleEpisodeLayoutChange}
                     danmakuApiUrl={danmakuApiUrl}
                     onDanmakuApiUrlChange={handleDanmakuApiUrlChange}
                     danmakuOpacity={danmakuOpacity}
